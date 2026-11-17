@@ -1,0 +1,14 @@
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\bin\Debug\reverse_runfunction.exe.config
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\bin\Debug\reverse_runfunction.exe
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\bin\Debug\reverse_runfunction.pdb
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\obj\Debug\reverse_runfunction.csproj.AssemblyReference.cache
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\obj\Debug\reverse_runfunction.csproj.CoreCompileInputs.cache
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\obj\Debug\reverse_runfunction.exe
+C:\Users\bh205\OneDrive\文件\工作常用指令及計畫\reverse_runfunction\obj\Debug\reverse_runfunction.pdb
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\bin\Debug\reverse_runfunction.exe.config
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\bin\Debug\reverse_runfunction.exe
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\bin\Debug\reverse_runfunction.pdb
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\obj\Debug\reverse_runfunction.csproj.AssemblyReference.cache
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\obj\Debug\reverse_runfunction.csproj.CoreCompileInputs.cache
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\obj\Debug\reverse_runfunction.exe
+C:\coldelecpower\pushvite\git-branch-two\cold_build_project\C_Sharp_project\reverse_runfunction\obj\Debug\reverse_runfunction.pdb

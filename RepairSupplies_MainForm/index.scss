@@ -1,0 +1,189 @@
+.repairmachine_supplies {   
+    //main 的 Grid 必須設定在 main 上，而不是 .repairmachine_supplies 本身
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    h1 {
+        font-size: larger;
+        margin: 10px;
+        padding: 5px;
+    }
+
+    /* 外層三欄排列 */
+    main {
+        margin: 0 auto;
+        padding: 5px;
+        background-color: rgb(128, 255, 210);
+        width: 100%;
+        box-sizing: border-box;
+
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        object-Fit: contain,
+    }
+
+    // main > h1,
+    // main > p {
+    //     font-size: larger;
+    //     margin: 10px;
+    //     padding: 5px;
+    //     grid-column: 1 / -1;
+    // }
+
+    h1 {
+        font-size: 62px;
+        font-weight: 700;
+        text-align: center;
+
+        margin: 15px 0 25px;
+        padding-bottom: 15px;
+
+        border-bottom: 2px solid #888;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 每個耗材區塊 */
+    .browser {
+        background: rgb(255, 255, 255);
+        margin: 1px;     
+        box-sizing: border-box;
+        min-width: 0;
+
+        padding: 15px;
+        border: 11px solid #86c4e8;
+        border-radius: 8px;
+
+        overflow: visible;
+        position: relative;
+
+        /* 內層左右排列 */
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+
+
+        /* 左側文字 */
+        .browser_content {
+             flex: 1;
+
+            // width: 45%;
+            // display: flex;
+            // flex-direction: column;  // 垂直排列
+            // justify-content: center;
+            // min-width: 0;
+             .supplies_code {
+                cursor: pointer;
+                text-decoration: underline;
+                text-underline-offset: 1px;
+                text-decoration-thickness: 1px;
+
+    
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: #00d404;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .browser_content span {
+            display: block;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .browser_content h2 {
+            font-size: 21px;
+            margin-left: 10%;
+            margin-top: 6px;
+            text-align: left;
+        }
+    }
+
+    .repair_supplies_action {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px; // 與下方 DIV 的間距
+
+    .add_supplies_btn {
+        background-color: #2878b5;
+        border: none;
+        border-radius: 12px;
+
+        padding: 10px 24px;
+
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+
+        transition: all 0.25s ease;
+
+        &:hover {
+            background-color: #155b91;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+      }
+    }
+
+    .browser_image_wrapper {
+        position: relative;
+        width: 160px;   // 原本 110px，增加橫向空間
+        height: 120px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        // 滑鼠移入圖片
+        &:hover {
+            background-color: #f3f4be;
+            border-radius: 8px;
+            z-index: 10;
+            overflow: hidden
+        }
+
+        .browser_image {
+            width: 120%;
+            height: 100%;
+
+            object-fit: contain;
+
+            transition: transform 2.3s ease;
+            transform-origin: center center;
+
+            &:hover {
+                transform: scale(1.5, 1.5);
+            }
+        }
+    }
+     
+
+     /* 平板 */
+    @media (max-width: 768px) {
+        main {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* 手機 */
+    @media (max-width: 480px) {
+        main {
+            grid-template-columns: 1fr;
+        }
+
+        .browser_image {
+            height: 160px;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37627.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "reverse_runfunction", "reverse_runfunction.csproj", "{C10EB872-DBD0-47E7-BC5E-903D3DCAE2D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C10EB872-DBD0-47E7-BC5E-903D3DCAE2D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C10EB872-DBD0-47E7-BC5E-903D3DCAE2D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C10EB872-DBD0-47E7-BC5E-903D3DCAE2D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C10EB872-DBD0-47E7-BC5E-903D3DCAE2D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {939A2D03-89C0-4CBC-B4CC-AE4083754610}
+	EndGlobalSection
+EndGlobal
