@@ -335,7 +335,7 @@ namespace WebApplication1
                                 vparameter = vparameter_All.Substring(0, 3);
 
                                 //若原檔案站點旗標有異常,這邊先行轉換讓程序能run,視實際狀況
-                                //vparameter = "023";
+                                // vparameter = "023";
 
                                 vparameter_chg = vparameter_All.Substring((vparameter_All.Length - 9), 4);
                                 
@@ -518,7 +518,7 @@ namespace WebApplication1
                             //if (cell_Boxbatt.Equals(""))
                             //{
                             //    Console.WriteLine("第" + ibattary + "個電芯號" + cell_Boxbatt + "不加入分析");
-                            //     g_batterycell_number.Add(cell_Boxbatt);
+                            //    g_batterycell_number.Add(cell_Boxbatt);
                             //    BattaryID += 7;
                             //}
                             //else
@@ -545,9 +545,9 @@ namespace WebApplication1
                             AllInsert = calculate_insert_currentNumber(g_Batt_Classtype, vparameter);
                         }
                         else {
-                          // AllInsert = g_Modle_CC_Kvalue.Count();       
-                          // AllInsert = g_batterycell_number.Count()-1;
-                             AllInsert = 36;
+                            // AllInsert = g_Modle_CC_Kvalue.Count();       
+                            //  AllInsert = g_batterycell_number.Count()-1;
+                            AllInsert = 36;
                         }
                         
 
@@ -638,8 +638,8 @@ namespace WebApplication1
                                 break;
 
                             case "017":   //cc2
-                         // case "010":  //cc1
-                         // case "023":  //pf
+                         //   case "010":  //cc1
+                         //  case "023":  //pf
 
                                  if (vparameter_chg == "0172" || vparameter_chg == "017-chromaCC2" || vparameter_chg =="010-chromaCC1" || vparameter_chg == "0232" || vparameter_chg == "023-chromaPF" || vparameter_chg =="0102" || vparameter_chg == "010") //cc2-2 2024 , cc2 017-chroma2 2024開始
                                 {
@@ -2641,7 +2641,7 @@ namespace WebApplication1
                 tasks.Add(Task.Run(async () => await ExecuteTask(taskId, tasktype, i, cts.Token)));
                 //tasks.Add(Task.Run(() => ExecuteTask(taskId, tasktype, i, cts.Token)));
                 
-                //task為當前處理之工作項目
+                //tasknow
                 var tasknow = ExecuteTask(taskId, tasktype, i, cts.Token);
 
                 // 等待任務完成或超過 60 秒
