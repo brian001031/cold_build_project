@@ -25,7 +25,9 @@ namespace WebApplication1
         List<string> g_ERROR_STATUS;
         List<int>    g_OnlyExist_ModleID_Number;
         List<string> g_Modle_CC_Kvalue;
-        
+        List<string> g_Modle_ColumnHead_Number;
+        List<string> colmap_list;
+
 
         bool timerunheck = false;
         public static  readonly object _lock = new object();
@@ -99,7 +101,7 @@ namespace WebApplication1
             //string connection = "server=localhost;user id=root;password=27763923;database=sakila; pooling=true;";
             
             //目前佈署端local host MYSQL 設定
-          //  string connection = "server=localhost;user id=root;password=Xcold@246810;database=sakila; pooling=true;Min Pool Size=0;Max Pool Size=3000;";
+          //   string connection = "server=localhost;user id=root;password=Xcold@246810;database=sakila; pooling=true;Min Pool Size=0;Max Pool Size=3000;";
 
             //目前開發本機端MYSQL 設定
            string connection = "server=localhost;user id=root;password=K@admin123456;database=sakila; pooling=true;Min Pool Size=0;Max Pool Size=3000;";
@@ -335,7 +337,7 @@ namespace WebApplication1
                                 vparameter = vparameter_All.Substring(0, 3);
 
                                 //若原檔案站點旗標有異常,這邊先行轉換讓程序能run,視實際狀況
-                                // vparameter = "023";
+                                //vparameter = "023";
 
                                 vparameter_chg = vparameter_All.Substring((vparameter_All.Length - 9), 4);
                                 
@@ -389,7 +391,8 @@ namespace WebApplication1
             comm = new MySqlCommand(tempSql, conn);
             dr = comm.ExecuteReader();
 
-            int BattaryID = 8, battary_count = 0, insert_num = 0;
+            int BattaryID = 8, battary_count = 0, insert_num = 0  , Pass_ColNum = 0 ;
+
             vComID = 8;
             vState = 14;
             String insertSql = "";
@@ -472,6 +475,9 @@ namespace WebApplication1
             //K值 
             string Get_K_Value = "";
 
+            //csv 欄位 index 
+            string Column_Index = "";
+
             if (dr.HasRows)
             {
                 //使用Read方法把資料讀進Reader，讓Reader一筆一筆順向指向資料列，並回傳是否成功。
@@ -480,6 +486,11 @@ namespace WebApplication1
 
                         //重新清空存取電芯號碼存取列表
                         g_batterycell_number = new List<string>();
+                        //重新清空存取 電芯原始檔案header 位置紀錄
+                        g_Modle_ColumnHead_Number = new List<string>();
+                        //將欄位列重新清空在接收新的序列
+                        colmap_list = new List<string>();
+
                         // Console.WriteLine("Number of rows returned: " + dr.FieldCount);
                         //開36個電芯號碼搜尋 , 先收集所有電芯號碼modle 
                         for (int ibattary = 1; ibattary <= 36; ibattary++)
@@ -494,9 +505,17 @@ namespace WebApplication1
                             //if (ibattary != 100) cell_Boxbatt = "MW2007HXXXXXXX".ToString();
                             //-------end--------
 
+                            //增加電芯欄位位置索引紀錄,有空值及正常判斷序號
+                            //if (cell_Boxbatt.Equals(" ") || cell_Boxbatt.Equals("") || cell_Boxbatt.Equals("\r")) {
+                            //    Pass_ColNum++;
+                            //}
+                            //else {                                 
+                            //    g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
+                            //}
 
-                            g_batterycell_number.Add(cell_Boxbatt);
-                            BattaryID += 7;
+                            //g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
+                            //g_batterycell_number.Add(cell_Boxbatt);
+                            //BattaryID += 7;
 
 
                             //Debug用,當有電芯號無充放電數據,這邊做修正讓其他電芯號作分析-----start-------------
@@ -515,28 +534,58 @@ namespace WebApplication1
                             //{
 
                             //if (cell_Boxbatt.Equals("MW2026B00283") || cell_Boxbatt.Equals("MW2026B00289"))
-                            //if (cell_Boxbatt.Equals(""))
-                            //{
-                            //    Console.WriteLine("第" + ibattary + "個電芯號" + cell_Boxbatt + "不加入分析");
-                            //    g_batterycell_number.Add(cell_Boxbatt);
-                            //    BattaryID += 7;
-                            //}
-                            //else
-                            //{
-                            //    g_batterycell_number.Add(cell_Boxbatt);
-                            //    BattaryID += 7;
-                            //}
+                            if (cell_Boxbatt.Equals("") || cell_Boxbatt.Equals(" "))
+                            {
+                                Console.WriteLine("第" + ibattary + "個電芯號" + cell_Boxbatt + "不加入分析");
+                                //g_batterycell_number.Add(cell_Boxbatt);
+                                BattaryID += 7;
+                            }
+                            else
+                            {
+                                g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
+                                g_batterycell_number.Add(cell_Boxbatt);
+                                BattaryID += 7;
+                            }
                             // ------------------------end-------------------------------------------------------
                         }
+
+                        //測試 --csv檔案 英文欄位轉換數字位置  start--                
+                        //string[] col_test_list = { "GH", "k", "BC", "JB", "CS" };
+                        //StringBuilder index_restest = new StringBuilder();
+                     
+                        //foreach (string ca in col_test_list)
+                        //{
+                        //    int temp = Header_to_ColumnNumber(ca);
+                        //    index_restest.AppendLine($"{ca} => {temp} \r\n");
+                        //}
+
+                        ////將收集到數字序列 轉換成 英文字元顯示mapping 位置
+                        //Console.WriteLine("轉成活頁簿英文字元對應 Index 結果為：" + index_restest);
+                        //測試 --end-- 
+
+                        Console.WriteLine("電芯目前全colhead 數字顯示 = " + string.Join(", ", g_Modle_ColumnHead_Number));
+
+                        //for (int t = 0; t < g_Modle_ColumnHead_Number.Count(); t++) 
+                        //{
+                        //    string cae_colstr = ColumnToHeader(int.Parse(g_Modle_ColumnHead_Number[t]));
+
+                        //    colmap_list.Add(cae_colstr);
+                        //}
+
+                        // 轉成 string[] ,若日後有需要英文欄位可用此陣列-> colmap_array
+                        //string[] colmap_array = colmap_list.ToArray();
+                        
+
+                        //Console.WriteLine("全對應英文欄位顯示為 = " + string.Join(", ", colmap_list));
 
                         //這邊串接HTBI_K_Value_MapperType2_V 找尋 K_Value 所判定為ClassType所屬英文代號
                         if (vparameter != "023")
                             Sync_HTBI_Merge_Classparam(STR_MSSQL_ARASHTBI, g_batterycell_number);
-
-
+                
                         //檢視最後g_Batt_Classtype 存取狀態顯示
-                       Console.WriteLine("電芯目前全classtype 36組顯示 = " + string.Join(", ", g_Batt_Classtype , g_Modle_CC_Kvalue));
+                        Console.WriteLine("電芯目前全classtype 36組顯示 = " + string.Join(", ", g_Batt_Classtype , g_Modle_CC_Kvalue));
 
+                   
                         int AllInsert;
 
                         //計算要insert的實際數量,若有?則跳過不計,針對CC分容站
@@ -545,8 +594,8 @@ namespace WebApplication1
                             AllInsert = calculate_insert_currentNumber(g_Batt_Classtype, vparameter);
                         }
                         else {
-                            // AllInsert = g_Modle_CC_Kvalue.Count();       
-                            //  AllInsert = g_batterycell_number.Count()-1;
+                          // AllInsert = g_Modle_CC_Kvalue.Count();       
+                          // AllInsert = g_batterycell_number.Count()-1;
                             AllInsert = 36;
                         }
                         
@@ -564,19 +613,23 @@ namespace WebApplication1
                         bool isOnlyValid = (AllInsert != 36);
 
                         //判定Kvalue 索引總數量
-                        int Kpasslen = (vparameter != "023") ?  36 - g_Modle_CC_Kvalue.Count() :0;
+                        int Kpasslen = (vparameter != "023") ? 36 - g_Modle_CC_Kvalue.Count() :0;
 
                         //Debug 時,Kpasslen不考慮 設定為0
-                         Kpasslen = 0;
+                        Kpasslen = 0;
 
                         // AllInsert = 26;
 
                         int add_count = 0; // 14 -1
-                        
 
-                    //開36個insert 
-                    //當有第一開頭序號有NG,會先忽略不計,但要補償少做的數量,若閃2顆就要加回2顆                 
-                    for (int iFlag = 1; iFlag <= AllInsert + Kpasslen ; iFlag++)                
+                        //判定若有空電芯且又無K值狀態下,需要多做以下確認
+                        bool empaty_modle_kvalueloss = vparameter != "023" &&  AllInsert !=36  &&  AllInsert - g_Modle_CC_Kvalue.Count() > 0;
+
+                         
+
+                        //開36個insert 
+                        //當有第一開頭序號有NG,會先忽略不計,但要補償少做的數量,若閃2顆就要加回2顆                 
+                        for (int iFlag = 1; iFlag <= AllInsert + Kpasslen ; iFlag++)                
                     {
                         //初始要閃過的個電芯號序號,依實際狀況做調整----debug用----- start--------
                         //if (isOnlyValid && iFlag < Kpasslen + 1)
@@ -639,7 +692,7 @@ namespace WebApplication1
 
                             case "017":   //cc2
                          //   case "010":  //cc1
-                         //  case "023":  //pf
+                         //   case "023":  //pf
 
                                  if (vparameter_chg == "0172" || vparameter_chg == "017-chromaCC2" || vparameter_chg =="010-chromaCC1" || vparameter_chg == "0232" || vparameter_chg == "023-chromaPF" || vparameter_chg =="0102" || vparameter_chg == "010") //cc2-2 2024 , cc2 017-chroma2 2024開始
                                 {
@@ -836,7 +889,7 @@ namespace WebApplication1
                                     //string smaH35 = Convert.ToString(dr_detail["absmAH35"].ToString());
 
 
-                                    if (!haveTargetvoltage  && (vparameter == "017" || vparameter == "010"))
+                                    if (!haveTargetvoltage  && (vparameter == "017" || vparameter == "023"))
                                     {
                                         //不存入NG電芯
                                         if (!insertNg_ack)
@@ -1009,7 +1062,11 @@ namespace WebApplication1
                                        
                                         int cap_type = Assign_Cap_mAH_Type(VAHD35);
                                         
-                                        insert_num = isOnlyValid ? g_OnlyExist_ModleID_Number[iFlag - Kpasslen -1 ] : insert_num;
+                                       // insert_num = isOnlyValid ? g_OnlyExist_ModleID_Number[iFlag - Kpasslen -1 ] : insert_num;
+
+                                        insert_num = isOnlyValid && !empaty_modle_kvalueloss && g_OnlyExist_ModleID_Number != null ?                                                      
+                                                g_OnlyExist_ModleID_Number[iFlag - Kpasslen - 1]                                                                                             
+                                                : insert_num;
 
                                         //若遇到K值無英文代碼目前做法是忽略,其餘照舊判斷
                                         //if ( iFlag >= 14 && iFlag <= 16)
@@ -1023,29 +1080,29 @@ namespace WebApplication1
                                         //        //{
                                         //        //     check_kval = g_Modle_CC_Kvalue[iFlag- 8].ToString();
 
-                                        //        //} else if (iFlag >=25 ) {
-                                        //        //    add_count++;
-                                        //        //    check_kval = g_Modle_CC_Kvalue[add_count].ToString();
-                                        //        //}
+                                            //        //} else if (iFlag >=25 ) {
+                                            //        //    add_count++;
+                                            //        //    check_kval = g_Modle_CC_Kvalue[add_count].ToString();
+                                            //        //}
 
-                                        //        if (iFlag < 14 )
-                                        //        {
-                                        //            check_kval = g_Modle_CC_Kvalue[iFlag -1].ToString();
+                                            //        if (iFlag < 14 )
+                                            //        {
+                                            //            check_kval = g_Modle_CC_Kvalue[iFlag -1].ToString();
 
-                                        //        }
-                                        //        else if (iFlag >=17)
-                                        //        {
-                                        //            add_count++;
-                                        //            check_kval = g_Modle_CC_Kvalue[add_count].ToString();
-                                        //        }
+                                            //        }
+                                            //        else if (iFlag >=17)
+                                            //        {
+                                            //            add_count++;
+                                            //            check_kval = g_Modle_CC_Kvalue[add_count].ToString();
+                                            //        }
 
-                                        //        Get_K_Value = check_kval;
-                                        //        Console.WriteLine("check_kval:" + Get_K_Value);
-                                        //        //Get_K_Value = isOnlyValid ? g_Modle_CC_Kvalue[iFlag - Kpasslen - 1].ToString() : g_Modle_CC_Kvalue[iFlag - 1].ToString();
-                                        //}
+                                            //        Get_K_Value = check_kval;
+                                            //        Console.WriteLine("check_kval:" + Get_K_Value);
+                                            //        //Get_K_Value = isOnlyValid ? g_Modle_CC_Kvalue[iFlag - Kpasslen - 1].ToString() : g_Modle_CC_Kvalue[iFlag - 1].ToString();
+                                            //}
 
-                                        //有K值找無NotFind狀況已下判斷                                    
-                                        for (int idx = 0; idx < g_K_serial_NohaveIndexes.Count(); idx++) {
+                                            //有K值找無NotFind狀況已下判斷                                    
+                                            for (int idx = 0; idx < g_K_serial_NohaveIndexes.Count(); idx++) {
 
                                             // 跳過已經搜尋過無K英文別名稱的索引位置
                                             if (g_searcheno_Kclass.Contains(g_K_serial_NohaveIndexes[idx]))
@@ -1183,18 +1240,22 @@ namespace WebApplication1
                                 //valueSql = valueSql + " '" + VD35 + "' ,'" + VAHD35 + "','" + VAHD35 + "','" + Filename + "','" + vprocess + "',now()";
                                 valueSql = valueSql + " '" + (VD35 == null ? "NULL" : $"{VD35}") + "' ,'" + (VAHD35 == null ? "NULL" : $"{VAHD35}") + "','" + (VAHD35 == null ? "NULL" : $"{VAHD35}") + "','" + Filename + "','" + vprocess + "','" + displayTimeStr + "'";
 
+
+                                //準備紀錄當前電芯 對應colindex
+                                Column_Index = g_Modle_ColumnHead_Number[iFlag - 1];
+
                                 //select CCcurrent, OCV, averageV1, averageV2, averageV3, charge34V, charge345V, charge35V
                                 //  , time50A, v, v1, v2, v3, v4, mOhm from processcc
-                            switch (vparameter)
+                                switch (vparameter)
                             {
                                 case "023": //pf
                                     tableTitleSql = " INSERT INTO pfprocess001  ";
                                     tableTitleSql = tableTitleSql +  " (ID,StartDateD,EnddateD,trayID,parameter ";
                                     tableTitleSql = tableTitleSql + ",State,VD28,VS28,VAHD28,VAHS28 ";
                                     tableTitleSql = tableTitleSql + " ,VD32 ,VS32 ,VAHD32,VAHS32 ,VD35  ";
-                                    tableTitleSql = tableTitleSql + " ,VS35,VAHD35 ,VAHS35,FileName,Process,AnlaysisDayD,interpretcode,position,K_Value";
+                                    tableTitleSql = tableTitleSql + " ,VS35,VAHD35 ,VAHS35,FileName,Process,AnlaysisDayD,interpretcode,position,K_Value,colindex";
 
-                                    valueSql = valueSql + " ,'" + CC2_interpretcode + "','" + CC2_position + "','" + Get_K_Value + "'";
+                                    valueSql = valueSql + " ,'" + CC2_interpretcode + "','" + CC2_position + "','" + Get_K_Value  + "','" + Column_Index + "'";
 
                                     insertSql = insertSql + tableTitleSql +  " ) " + valueSql  + ");";
                                     break;
@@ -1213,11 +1274,11 @@ namespace WebApplication1
                                     columnSql = columnSql + " ,VSC,VAHDC ,VAHSC,FileName,Process,AnlaysisDayD ";
                                     columnSql = columnSql + ",Para ";
                                     columnSql = columnSql + ",CCcurrent,OCV,averageV1,averageV2,averageV3,charge34V,charge345V,charge35V"; //cc1有的，
-                                    columnSql = columnSql + ",time50A,v,v1,v2,v3,v4,mOhm,interpretcode,position,K_Value,analysisDT"; //cc2才有的，cc1要塞的話，值均為0 mOhm 是用算值出來的
+                                    columnSql = columnSql + ",time50A,v,v1,v2,v3,v4,mOhm,interpretcode,position,K_Value,colindex,analysisDT"; //cc2才有的，cc1要塞的話，值均為0 mOhm 是用算值出來的
                                     
                                     valueSql = valueSql + ",'" + Vpara + "'";  //para
                                     valueSql = valueSql + ", "+ VCCcurrent + "," + VOCV + "," + (VaverageV1 == null ? "NULL" : $"{VaverageV1}") + ","  + (VaverageV2 == null ? "NULL" : $"{VaverageV2}") + ","  + (VaverageV3 == null ? "NULL" : $"{VaverageV3}") + ","  + (Vcharge34V == null ? "NULL" : $"{Vcharge34V}") + ","  + (Vcharge345V == null ? "NULL" : $"{Vcharge345V}") + ","  + (Vcharge35V == null ? "NULL" : $"{Vcharge35V}");
-                                    valueSql = valueSql + ", " + Vtime50A + ", " + (VV == null ? "NULL" : $"{VV}") + ", " + (VV1 == null ? "NULL" : $"{VV1}") + ", " + (VV2 == null ? "NULL" : $"{VV2}") + ", " + VV3 + ", " + (VV4 == null ? "NULL": VV4) + ", " + VmOhm + ", " + "'" + CC2_interpretcode + "'" + ", " + "'" + CC2_position + "'" + ", " + "'" + Get_K_Value + "'" + ", now()" + ") ";
+                                    valueSql = valueSql + ", " + Vtime50A + ", " + (VV == null ? "NULL" : $"{VV}") + ", " + (VV1 == null ? "NULL" : $"{VV1}") + ", " + (VV2 == null ? "NULL" : $"{VV2}") + ", " + VV3 + ", " + (VV4 == null ? "NULL": VV4) + ", " + VmOhm + ", " + "'" + CC2_interpretcode + "'" + ", " + "'" + CC2_position + "'" + ", " + "'" + Get_K_Value + "'" + ", " + "'" + Column_Index + "'" + ", now()" + ") ";
                                         //新增vvalueSql//增加value(
                                         insertSql = insertSql + tableTitleSql + columnSql + " ) " + valueSql +";";
                                     break;
@@ -1237,11 +1298,11 @@ namespace WebApplication1
                                 //    vState = vState + 21;
                                 //}
 
-                                //if (iFlag == 14)
+                                //if (iFlag == 24)
                                 //{
-                                //    // 當有要跳過的電芯號數列,這邊需要跳出次數以這邊參考,多增加跳躍7個欄位, 在依照實際跳躍的電芯號數量做判定
-                                //    vComID = vComID + 7 * (1 + 8);
-                                //    vState = vState + 7 * (1 + 8);
+                                //    //當有要跳過的電芯號數列,這邊需要跳出次數以這邊參考,多增加跳躍7個欄位, 在依照實際跳躍的電芯號數量做判定
+                                //    vComID = vComID + 7 * (1 + 1);
+                                //    vState = vState + 7 * (1 + 1);
                                 //}
                                 //else
                                 //{
@@ -1643,7 +1704,7 @@ namespace WebApplication1
                 for (int modle = 0; modle < all_battery_class.Count; modle++)
                 {
                     // CC2需要sync 有電芯K值數據才有意義,CC1目前不需要,以下做區分
-                    if (pfcc_param.StartsWith("017") && all_battery_class[modle] != "" || pfcc_param.StartsWith("010"))
+                    if (pfcc_param.StartsWith("017") && all_battery_class[modle] != ""  || pfcc_param.StartsWith("010"))
                         count++;
 
                     if (all_battery_class[modle] == "?") { 
@@ -2060,6 +2121,55 @@ namespace WebApplication1
             }
 
             throw new NotImplementedException();
+        }
+       
+        public static string ColumnToHeader(int colNum) 
+        {
+            string result = "";
+
+            if (colNum <= 0)
+                throw new ArgumentOutOfRangeException(nameof(colNum));
+
+            while (colNum > 0)
+            {
+                // 因英文字母從0開始索引到25 , 一共26組, col 位置需要-1
+                //是為了處理 Excel 欄位編號從 1 起算 ,而程式字元索引從 0 起算的差異，尤其是遇到 Z、AA、AB 這類多字元欄位時非常重要。
+                colNum--;
+                //轉換ASCII 字元表 從大寫A 參照解析(因csv欄位制定), 取得目前對應的英文字元 (A~Z)
+                result = (char)(colNum % 26 + 65) + result;
+
+                //在降冪26找出是否有大於0的狀況持續程序 , 繼續處理下一個位數
+                colNum /= 26;
+            }
+
+            return result;
+        }
+
+
+
+        private static int Header_to_ColumnNumber (string header)
+        {
+            int index_charlist = 0;
+
+            if (string.IsNullOrWhiteSpace(header))
+                throw new ArgumentException("Header 不可為空", nameof(header));
+
+            foreach (var item in header.Trim())
+            {
+                //轉成大寫字元格式
+                char cov_item = char.ToUpperInvariant(item);
+
+                // 限制只能使用英文字母 A~Z
+                if (cov_item < 'A' || cov_item > 'Z')
+                    throw new ArgumentException("Header 僅允許 A~Z 英文字母");
+
+                // (int)cov_item - 64 等同 cov_item - 'A' + 1
+                //C# 的字元運算 為 'A' - 1
+                //checked()：避免欄位位置太大時，int 運算發生溢位而產生錯誤結果。
+                index_charlist = checked(index_charlist * 26 + (cov_item - 'A' + 1));
+            }
+            
+            return index_charlist;
         }
 
         private void PFCC_result_SaveExecuteBatFile()
@@ -2641,7 +2751,7 @@ namespace WebApplication1
                 tasks.Add(Task.Run(async () => await ExecuteTask(taskId, tasktype, i, cts.Token)));
                 //tasks.Add(Task.Run(() => ExecuteTask(taskId, tasktype, i, cts.Token)));
                 
-                //tasknow
+                //task為當前處理之工作項目
                 var tasknow = ExecuteTask(taskId, tasktype, i, cts.Token);
 
                 // 等待任務完成或超過 60 秒
@@ -4236,6 +4346,9 @@ namespace WebApplication1
                     //K值 
                     string Get_K_Value = "";
 
+                    //csv 欄位 index 
+                    string Column_Index = "";
+
                     if (dr.HasRows)
                     {
                         //使用Read方法把資料讀進Reader，讓Reader一筆一筆順向指向資料列，並回傳是否成功。
@@ -4244,6 +4357,12 @@ namespace WebApplication1
 
                             //重新清空存取電芯號碼存取列表
                             g_batterycell_number = new List<string>();
+
+                            //重新清空存取 電芯原始檔案header 位置紀錄
+                            g_Modle_ColumnHead_Number = new List<string>();
+                            //將欄位列重新清空在接收新的序列
+                            colmap_list = new List<string>();
+
                             // Console.WriteLine("Number of rows returned: " + dr.FieldCount);
                             //開36個電芯號碼搜尋 , 先收集所有電芯號碼modle 
                             for (int ibattary = 1; ibattary <= 36; ibattary++)
@@ -4256,7 +4375,11 @@ namespace WebApplication1
                                 //    cell_Boxbatt = "MW2007HXXXXXXX".ToString();                            
                                 //}
                                 //if (ibattary != 100) cell_Boxbatt = "MW2007HXXXXXXX".ToString();
-                                //-------end--------                                
+                                //-------end--------
+                                //
+
+                                g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
+
                                 if (cell_Boxbatt.Equals("") )
                                 {
 
@@ -4290,6 +4413,19 @@ namespace WebApplication1
                                     break;  // 跳出 while
                                 }
                             }
+
+                            Console.WriteLine("電芯目前全colhead 數字顯示 = " + string.Join(", ", g_Modle_ColumnHead_Number));
+
+                            //for (int t = 0; t < g_Modle_ColumnHead_Number.Count(); t++) 
+                            //{
+                            //    string cae_colstr = ColumnToHeader(int.Parse(g_Modle_ColumnHead_Number[t]));
+
+                            //    colmap_list.Add(cae_colstr);
+                            //}
+
+                            // 轉成 string[] ,若日後有需要英文欄位可用此陣列-> colmap_array
+                            //string[] colmap_array = colmap_list.ToArray();
+
 
 
                             //這邊串接HTBI_K_Value_MapperType2_V 找尋 K_Value 所判定為ClassType所屬英文代號
@@ -4879,6 +5015,8 @@ namespace WebApplication1
                                     //vStart_date = "2024/01/01 01:11:44";
                                     //'2024/07/01 02:13:44'
 
+                                    //準備紀錄當前電芯 對應colindex
+                                    Column_Index = g_Modle_ColumnHead_Number[iFlag - 1];
 
                                     //string tableTileSql = "", columnSql = "", valueSql = "";
 
@@ -4918,9 +5056,9 @@ namespace WebApplication1
                                             tableTitleSql = tableTitleSql + " (ID,StartDateD,EnddateD,trayID,parameter ";
                                             tableTitleSql = tableTitleSql + ",State,VD28,VS28,VAHD28,VAHS28 ";
                                             tableTitleSql = tableTitleSql + " ,VD32 ,VS32 ,VAHD32,VAHS32 ,VD35  ";
-                                            tableTitleSql = tableTitleSql + " ,VS35,VAHD35 ,VAHS35,FileName,Process,AnlaysisDayD,interpretcode,position,K_Value ";
+                                            tableTitleSql = tableTitleSql + " ,VS35,VAHD35 ,VAHS35,FileName,Process,AnlaysisDayD,interpretcode,position,K_Value,colindex ";
 
-                                            valueSql = valueSql + " ,'" + CC2_interpretcode + "','" + CC2_position + "','" + Get_K_Value + "'";
+                                            valueSql = valueSql + " ,'" + CC2_interpretcode + "','" + CC2_position + "','" + Get_K_Value + "','" + Column_Index + "'";
 
                                             insertSql = insertSql + tableTitleSql + " ) " + valueSql + ");";
                                             break;
@@ -4939,11 +5077,11 @@ namespace WebApplication1
                                             columnSql = columnSql + " ,VSC,VAHDC ,VAHSC,FileName,Process,AnlaysisDayD ";
                                             columnSql = columnSql + ",Para ";
                                             columnSql = columnSql + ",CCcurrent,OCV,averageV1,averageV2,averageV3,charge34V,charge345V,charge35V"; //cc1有的，
-                                            columnSql = columnSql + ",time50A,v,v1,v2,v3,v4,mOhm,interpretcode,position,K_Value,analysisDT"; //cc2才有的，cc1要塞的話，值均為0 mOhm 是用算值出來的
+                                            columnSql = columnSql + ",time50A,v,v1,v2,v3,v4,mOhm,interpretcode,position,K_Value,colindex,analysisDT"; //cc2才有的，cc1要塞的話，值均為0 mOhm 是用算值出來的
 
                                             valueSql = valueSql + ",'" + Vpara + "'";  //para
                                             valueSql = valueSql + ", " + VCCcurrent + "," + VOCV + "," + VaverageV1 + "," + VaverageV2 + "," + VaverageV3 + "," + Vcharge34V + "," + Vcharge345V + "," + Vcharge35V;
-                                            valueSql = valueSql + ", " + Vtime50A + ", " + VV + ", " + VV1 + ", " + VV2 + ", " + VV3 + ", " + VV4 + ", " + VmOhm + ", " + "'" + CC2_interpretcode + "'" + ", " + "'" + CC2_position + "'" + ", " + "'" + Get_K_Value + "'" + ", now()" + ") ";
+                                            valueSql = valueSql + ", " + Vtime50A + ", " + VV + ", " + VV1 + ", " + VV2 + ", " + VV3 + ", " + VV4 + ", " + VmOhm + ", " + "'" + CC2_interpretcode + "'" + ", " + "'" + CC2_position + "'" + ", " + "'" + Get_K_Value + "'" + ", " + "'" + Column_Index + "'" + ", now()" + ") ";
                                             //新增vvalueSql//增加value(
                                             insertSql = insertSql + tableTitleSql + columnSql + " ) " + valueSql + ";";
                                             break;
