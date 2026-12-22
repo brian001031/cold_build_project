@@ -741,6 +741,7 @@ C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\p
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\bin\Microsoft.AspNet.FriendlyUrls.xml
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\bin\zh-Hant\System.Web.Optimization.resources.dll
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\bin\zh-Hant\Microsoft.AspNet.FriendlyUrls.resources.dll
+C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\obj\Debug\WebApplication1.csproj.AssemblyReference.cache
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\obj\Debug\WebApplication1.csproj.CoreCompileInputs.cache
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\obj\Debug\WebApplication1.csproj.CopyComplete
 C:\cold_mulit_project\PFCC_ElecDataAnalysis\pfcc_station_SECI_CHROMA _FullAuto\pfcc_station\WebApplication1\obj\Debug\WebApplication1.dll

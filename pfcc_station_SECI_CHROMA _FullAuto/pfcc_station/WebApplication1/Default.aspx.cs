@@ -4009,9 +4009,9 @@ namespace WebApplication1
                                 //if (ibattary != 100) cell_Boxbatt = "MW2007HXXXXXXX".ToString();
                                 //-------end--------
 
-                                g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
+                                //g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
 
-                                if (cell_Boxbatt.Equals(""))
+                                if (cell_Boxbatt.Equals("") || cell_Boxbatt.Equals(" "))
                                 {
 
                                     //  Console.WriteLine("第" + ibattary + "個電芯號" + cell_Boxbatt + "不加入分析");
@@ -4020,6 +4020,7 @@ namespace WebApplication1
                                 else
                                 {
                                     g_batterycell_number.Add(cell_Boxbatt);
+                                    g_Modle_ColumnHead_Number.Add(Convert.ToString(BattaryID));
                                     BattaryID += 7;
                                 }
                             }
@@ -4564,7 +4565,10 @@ namespace WebApplication1
                                     //'2024/07/01 02:13:44'
 
                                     //準備紀錄當前電芯 對應colindex
-                                    Column_Index = g_Modle_ColumnHead_Number[iFlag - 1];
+                                    if (iFlag <= g_Modle_ColumnHead_Number.Count())
+                                        Column_Index = g_Modle_ColumnHead_Number[iFlag - 1];
+                                    else
+                                        Column_Index = int.Parse("0").ToString();
 
                                     //string tableTileSql = "", columnSql = "", valueSql = "";
 
